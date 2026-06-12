@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout/base :: page(${tipo.id == null} ? 'Novo tipo' : 'Editar tipo', 'tipos', ~{::content})}">
+<body>
+<div th:fragment="content" class="mx-auto max-w-lg">
+
+    <h1 class="page-title" th:text="${tipo.id == null} ? 'Novo tipo' : 'Editar tipo'">Tipo</h1>
+    <p class="page-subtitle">Defina o nome da categoria.</p>
+
+    <form th:action="@{/tipos/salvar}" th:object="${tipo}" method="post" class="card card-pad mt-6">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="field">
+            <label class="form-label" for="nome">Nome</label>
+            <input class="form-input" type="text" id="nome" th:field="*{nome}"
+                   required maxlength="50" placeholder="Ex.: PESSOAL">
+        </div>
+
+        <div class="flex gap-2">
+            <button class="btn btn-accent" type="submit">Salvar</button>
+            <a class="btn btn-ghost" th:href="@{/tipos}">Voltar</a>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

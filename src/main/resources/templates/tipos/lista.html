@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout/base :: page('Tipos de nota', 'tipos', ~{::content})}">
+<body>
+<div th:fragment="content">
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="page-title">Tipos de nota</h1>
+            <p class="page-subtitle">Categorias usadas para classificar as notas.</p>
+        </div>
+        <a class="btn btn-accent" th:href="@{/tipos/novo}">+ Novo tipo</a>
+    </div>
+
+    <div th:if="${erro}" class="alert alert-danger mt-6" th:text="${erro}"></div>
+
+    <!-- Filtro -->
+    <form method="get" th:action="@{/tipos}" class="card card-pad mt-6 flex flex-wrap items-end gap-3">
+        <div class="grow">
+            <label class="form-label" for="busca">Buscar por nome</label>
+            <input class="form-input" type="text" id="busca" name="busca"
+                   th:value="${busca}" placeholder="Nome do tipo...">
+        </div>
+        <button class="btn btn-accent" type="submit">Filtrar</button>
+        <a class="btn btn-ghost" th:href="@{/tipos}">Limpar</a>
+    </form>
+
+    <!-- Estado vazio -->
+    <div th:if="${tipos.isEmpty()}" class="empty mt-6">
+        <p>Nenhum tipo encontrado.</p>
+    </div>
+
+    <!-- Tabela -->
+    <div th:unless="${tipos.isEmpty()}" class="table-wrap mt-6">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nome</th>
+                    <th class="text-right">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="tipo : ${tipos}">
+                    <td class="meta" th:text="${tipo.id}"></td>
+                    <td class="font-medium" th:text="${tipo.nome}"></td>
+                    <td>
+                        <div class="flex justify-end gap-2">
+                            <a class="btn btn-ghost btn-sm" th:href="@{/tipos/editar/{id}(id=${tipo.id})}">Editar</a>
+                            <a class="btn btn-danger btn-sm" th:href="@{/tipos/excluir/{id}(id=${tipo.id})}"
+                               onclick="return confirm('Excluir este tipo?')">Excluir</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+INSERT IGNORE INTO tipos_nota (nome) VALUES ('PESSOAL'), ('TRABALHO'), ('ESTUDO'), ('OUTRO');

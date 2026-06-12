@@ -1,0 +1,14 @@
+{
+  "name": "nota-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build de CSS (Tailwind) para os templates Thymeleaf da aplicação nota",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/main/tailwind/input.css -o ./src/main/resources/static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/main/tailwind/input.css -o ./src/main/resources/static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

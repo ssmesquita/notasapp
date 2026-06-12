@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR" th:fragment="page(titulo, active, conteudo)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo}">Notas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell flex h-16 items-center justify-between">
+            <a th:href="@{/notas}" class="brand">✦&nbsp;Notas</a>
+            <nav class="flex items-center gap-1">
+                <a th:href="@{/notas}" class="nav-link"
+                   th:classappend="${active == 'notas'} ? 'nav-link-active'">Notas</a>
+                <a th:href="@{/tipos}" class="nav-link"
+                   th:classappend="${active == 'tipos'} ? 'nav-link-active'">Tipos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell py-10">
+        <div class="animate-fade-in">
+            <th:block th:replace="${conteudo}">Conteúdo da página</th:block>
+        </div>
+    </main>
+</body>
+</html>

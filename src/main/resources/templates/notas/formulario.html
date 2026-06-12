@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout/base :: page(${nota.id == null} ? 'Nova nota' : 'Editar nota', 'notas', ~{::content})}">
+<body>
+<div th:fragment="content" class="mx-auto max-w-2xl">
+
+    <h1 class="page-title" th:text="${nota.id == null} ? 'Nova nota' : 'Editar nota'">Nota</h1>
+    <p class="page-subtitle">Preencha os campos abaixo.</p>
+
+    <form th:action="@{/notas/salvar}" th:object="${nota}" method="post" class="card card-pad mt-6">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{dataCriacao}">
+
+        <div class="field">
+            <label class="form-label" for="titulo">Título</label>
+            <input class="form-input" type="text" id="titulo" th:field="*{titulo}"
+                   required maxlength="200" placeholder="Título da nota">
+        </div>
+
+        <div class="field">
+            <label class="form-label" for="conteudo">Conteúdo</label>
+            <textarea class="form-input form-textarea" id="conteudo" th:field="*{conteudo}"
+                      placeholder="Escreva aqui..."></textarea>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+                <label class="form-label" for="tipoNota">Tipo</label>
+                <select class="form-input" id="tipoNota" th:field="*{tipoNota}" required>
+                    <option value="">-- Selecione --</option>
+                    <option th:each="tipo : ${tiposNota}" th:value="${tipo.id}" th:text="${tipo.nome}"></option>
+                </select>
+            </div>
+            <div class="field">
+                <label class="form-label" for="dataLembrete">Lembrete</label>
+                <input class="form-input" type="datetime-local" id="dataLembrete" th:field="*{dataLembrete}">
+            </div>
+        </div>
+
+        <div class="mt-2 flex gap-2">
+            <button class="btn btn-accent" type="submit">Salvar</button>
+            <a class="btn btn-ghost" th:href="@{/notas}">Voltar</a>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

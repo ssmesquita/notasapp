@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout/base :: page('Notas', 'notas', ~{::content})}">
+<body>
+<div th:fragment="content">
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="page-title">Suas notas</h1>
+            <p class="page-subtitle">Organize lembretes e ideias por tipo.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a class="btn btn-accent" th:href="@{/notas/nova}">+ Nova nota</a>
+            <a class="btn btn-ghost" th:href="@{/tipos}">Gerenciar tipos</a>
+        </div>
+    </div>
+
+    <!-- Filtro -->
+    <form method="get" th:action="@{/notas}"
+          class="card card-pad mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
+        <div>
+            <label class="form-label" for="busca">Buscar por título</label>
+            <input class="form-input" type="text" id="busca" name="busca"
+                   th:value="${busca}" placeholder="Digite parte do título...">
+        </div>
+        <div>
+            <label class="form-label" for="tipoId">Tipo</label>
+            <select class="form-input" id="tipoId" name="tipoId">
+                <option value="" th:selected="${tipoId == null}">Todos</option>
+                <option th:each="t : ${tiposNota}" th:value="${t.id}" th:text="${t.nome}"
+                        th:selected="${tipoId != null and tipoId == t.id}"></option>
+            </select>
+        </div>
+        <div class="flex gap-2">
+            <button class="btn btn-accent" type="submit">Filtrar</button>
+            <a class="btn btn-ghost" th:href="@{/notas}">Limpar</a>
+        </div>
+    </form>
+
+    <!-- Estado vazio -->
+    <div th:if="${notas.isEmpty()}" class="empty mt-6">
+        <p>Nenhuma nota encontrada.</p>
+    </div>
+
+    <!-- Tabela -->
+    <div th:unless="${notas.isEmpty()}" class="table-wrap mt-6">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Criada em</th>
+                    <th>Lembrete</th>
+                    <th class="text-right">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="nota : ${notas}"
+                    th:classappend="${nota.dataLembrete != null and nota.dataLembrete.compareTo(#temporals.createNow()) &lt;= 0} ? 'lembrete-vencido'">
+                    <td class="meta" th:text="${nota.id}"></td>
+                    <td class="font-medium" th:text="${nota.titulo}"></td>
+                    <td>
+                        <span class="badge badge-accent" th:if="${nota.tipoNota != null}"
+                              th:text="${nota.tipoNota.nome}"></span>
+                        <span th:if="${nota.tipoNota == null}" class="text-muted">—</span>
+                    </td>
+                    <td class="meta" th:text="${#temporals.format(nota.dataCriacao, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td class="meta"
+                        th:text="${nota.dataLembrete != null} ? ${#temporals.format(nota.dataLembrete, 'dd/MM/yyyy HH:mm')} : '—'"></td>
+                    <td>
+                        <div class="flex justify-end gap-2">
+                            <a class="btn btn-ghost btn-sm" th:href="@{/notas/editar/{id}(id=${nota.id})}">Editar</a>
+                            <a class="btn btn-danger btn-sm" th:href="@{/notas/excluir/{id}(id=${nota.id})}"
+                               onclick="return confirm('Excluir esta nota?')">Excluir</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>
